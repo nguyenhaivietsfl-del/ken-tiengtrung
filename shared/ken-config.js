@@ -19,13 +19,13 @@ window.KEN_SCHOOL_KIND = function (s) { s = String(s || '').toLowerCase(); retur
 (function () {
   function fill(dl, arr) { dl.innerHTML = arr.map(function (x) { var v = typeof x === 'string' ? x : x[0], l = typeof x === 'string' ? '' : x[1]; return '<option value="' + v + '"' + (l ? ' label="' + v + ' – ' + l + '"' : '') + '>'; }).join(''); }
   function enhance(form) {
-    if (!form || form.__kcls) return; var sc = form.querySelector('input[name=school]'), cl = form.querySelector('input[name=cls]'); if (!sc || !cl) return;
+    if (!form || form.__kcls) return; var sc = form.querySelector('input[name=school],select[name=school]'), cl = form.querySelector('input[name=cls]'); if (!sc || !cl) return; var isSel = sc.tagName === 'SELECT';
     form.__kcls = 1;
     var dls = document.createElement('datalist'); dls.id = 'kenSchList' + Math.random().toString(36).slice(2, 7);
     var old = sc.list ? Array.prototype.map.call(sc.list.options, function (o) { return o.value; }) : [];
     var all = window.KEN_SCHOOL_LIST.slice(); old.forEach(function (o) { if (all.indexOf(o) < 0 && !window.KEN_SCHOOL_KIND(o)) all.push(o); }); fill(dls, all);
     var dlc = document.createElement('datalist'); dlc.id = dls.id + 'c'; form.appendChild(dls); form.appendChild(dlc);
-    sc.setAttribute('list', dls.id); cl.setAttribute('list', dlc.id); cl.setAttribute('autocomplete', 'off');
+    if (!isSel) sc.setAttribute('list', dls.id); cl.setAttribute('list', dlc.id); cl.setAttribute('autocomplete', 'off');
     var pk = document.createElement('select'); pk.className = cl.className; pk.style.cssText = 'margin-top:6px;display:none;font-weight:600;color:#2b3a8c;background:#eef2ff';
     cl.parentNode.insertBefore(pk, cl.nextSibling);
     pk.addEventListener('change', function () { if (pk.value) { cl.value = pk.value; try { cl.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} } });
