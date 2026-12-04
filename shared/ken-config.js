@@ -26,7 +26,13 @@ window.KEN_SCHOOL_KIND = function (s) { s = String(s || '').toLowerCase(); retur
     var all = window.KEN_SCHOOL_LIST.slice(); old.forEach(function (o) { if (all.indexOf(o) < 0 && !window.KEN_SCHOOL_KIND(o)) all.push(o); }); fill(dls, all);
     var dlc = document.createElement('datalist'); dlc.id = dls.id + 'c'; form.appendChild(dls); form.appendChild(dlc);
     sc.setAttribute('list', dls.id); cl.setAttribute('list', dlc.id); cl.setAttribute('autocomplete', 'off');
-    function upd() { var k = window.KEN_SCHOOL_KIND(sc.value); fill(dlc, k ? window.KEN_CLASSES[k] : []); cl.placeholder = k === 'vng' ? 'VD: 10D1, 11K01, 12I' : k === 'ttr' ? 'VD: 10A1, 11A5, 12A8' : k === 'ken' ? 'VD: KEN A20' : k === 'sfl' ? 'VD: SPA 2 hoặc NNA C' : cl.placeholder; }
+    var pk = document.createElement('select'); pk.className = cl.className; pk.style.cssText = 'margin-top:6px;display:none;font-weight:600;color:#2b3a8c;background:#eef2ff';
+    cl.parentNode.insertBefore(pk, cl.nextSibling);
+    pk.addEventListener('change', function () { if (pk.value) { cl.value = pk.value; try { cl.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} } });
+    var lastK = null;
+    function upd() { var k = window.KEN_SCHOOL_KIND(sc.value); fill(dlc, k ? window.KEN_CLASSES[k] : []);
+      if (k !== lastK) { lastK = k; var L = k ? window.KEN_CLASSES[k] : []; pk.innerHTML = '<option value="">▼ Bấm để chọn lớp (' + L.length + ' lớp)</option>' + L.map(function (x) { var v = typeof x === 'string' ? x : x[0], l = typeof x === 'string' ? '' : x[1]; return '<option value="' + v + '">' + v + (l ? ' – ' + l : '') + '</option>'; }).join(''); pk.style.display = L.length ? '' : 'none'; }
+      pk.value = ''; Array.prototype.forEach.call(pk.options, function (o) { if (o.value && o.value === cl.value) pk.value = o.value; }); cl.placeholder = k === 'vng' ? 'VD: 10D1, 11K01, 12I' : k === 'ttr' ? 'VD: 10A1, 11A5, 12A8' : k === 'ken' ? 'VD: KEN A20' : k === 'sfl' ? 'VD: SPA 2 hoặc NNA C' : cl.placeholder; }
     sc.addEventListener('input', upd); sc.addEventListener('change', upd); upd();
   }
   function scan() { var fs = document.querySelectorAll('form'); for (var i = 0; i < fs.length; i++) enhance(fs[i]); }
