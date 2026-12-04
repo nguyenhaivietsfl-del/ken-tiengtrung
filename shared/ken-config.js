@@ -5,16 +5,17 @@ window.KEN_TEACHERS = ['Thầy Việt'];
 window.KEN_TRACK_URL = 'https://script.google.com/macros/s/AKfycbwSvwZlCAAX-jzfQi1T3S18JYqoJpKCWSIbtofR8sdUM1_dNZVttEu3EOKJo_Xx5BGQtw/exec';
 
 /* ===== Danh sách trường – lớp gợi ý khi đăng nhập (dùng chung mọi web KEN) ===== */
-window.KEN_SCHOOL_LIST = ['Trường Ngoại ngữ – ĐH Thái Nguyên', 'KEN CLASSES', 'THPT Võ Nguyên Giáp'];
+window.KEN_SCHOOL_LIST = ['Trường Ngoại ngữ – ĐH Thái Nguyên', 'KEN CLASSES', 'THPT Võ Nguyên Giáp', 'THPT Tức Tranh – xã Vô Tranh'];
 window.KEN_CLASSES = (function () {
-  var vng = [], ken = [], sfl = [], s = ['I', 'I1', 'D', 'D1', 'D2', 'T', 'H', 'P', 'K', 'K01', 'K02', 'D01', 'D02'];
+  var vng = [], ken = [], sfl = [], ttr = [], s = ['I', 'I1', 'D', 'D1', 'D2', 'T', 'H', 'P', 'K', 'K01', 'K02', 'D01', 'D02'];
   [10, 11, 12].forEach(function (g) { s.forEach(function (x) { vng.push(g + x); }); });
+  [10, 11, 12].forEach(function (g) { for (var a = 1; a <= 8; a++) ttr.push(g + 'A' + a); });
   for (var i = 13; i <= 30; i++) ken.push('KEN A' + i);
   for (var j = 1; j <= 3; j++) sfl.push(['SPA ' + j, 'Sư phạm Anh']);
   'ABCDEFGHIJKLMNO'.split('').forEach(function (c) { sfl.push(['NNA ' + c, 'Ngôn ngữ Anh']); });
-  return { vng: vng, ken: ken, sfl: sfl };
+  return { vng: vng, ken: ken, sfl: sfl, ttr: ttr };
 })();
-window.KEN_SCHOOL_KIND = function (s) { s = String(s || '').toLowerCase(); return /gi[aá]p|vng/.test(s) ? 'vng' : /ken/.test(s) ? 'ken' : /ngo[aạ]i ng[uữ]|sfl|đhtn|dhtn|th[aá]i nguy[eê]n/.test(s) ? 'sfl' : ''; };
+window.KEN_SCHOOL_KIND = function (s) { s = String(s || '').toLowerCase(); return /t[uứ]c tranh|v[oô] tranh/.test(s) ? 'ttr' : /gi[aá]p|vng/.test(s) ? 'vng' : /ken/.test(s) ? 'ken' : /ngo[aạ]i ng[uữ]|sfl|đhtn|dhtn|th[aá]i nguy[eê]n/.test(s) ? 'sfl' : ''; };
 (function () {
   function fill(dl, arr) { dl.innerHTML = arr.map(function (x) { var v = typeof x === 'string' ? x : x[0], l = typeof x === 'string' ? '' : x[1]; return '<option value="' + v + '"' + (l ? ' label="' + v + ' – ' + l + '"' : '') + '>'; }).join(''); }
   function enhance(form) {
@@ -25,7 +26,7 @@ window.KEN_SCHOOL_KIND = function (s) { s = String(s || '').toLowerCase(); retur
     var all = window.KEN_SCHOOL_LIST.slice(); old.forEach(function (o) { if (all.indexOf(o) < 0 && !window.KEN_SCHOOL_KIND(o)) all.push(o); }); fill(dls, all);
     var dlc = document.createElement('datalist'); dlc.id = dls.id + 'c'; form.appendChild(dls); form.appendChild(dlc);
     sc.setAttribute('list', dls.id); cl.setAttribute('list', dlc.id); cl.setAttribute('autocomplete', 'off');
-    function upd() { var k = window.KEN_SCHOOL_KIND(sc.value); fill(dlc, k ? window.KEN_CLASSES[k] : []); cl.placeholder = k === 'vng' ? 'VD: 10D1, 11K01, 12I' : k === 'ken' ? 'VD: KEN A20' : k === 'sfl' ? 'VD: SPA 2 hoặc NNA C' : cl.placeholder; }
+    function upd() { var k = window.KEN_SCHOOL_KIND(sc.value); fill(dlc, k ? window.KEN_CLASSES[k] : []); cl.placeholder = k === 'vng' ? 'VD: 10D1, 11K01, 12I' : k === 'ttr' ? 'VD: 10A1, 11A5, 12A8' : k === 'ken' ? 'VD: KEN A20' : k === 'sfl' ? 'VD: SPA 2 hoặc NNA C' : cl.placeholder; }
     sc.addEventListener('input', upd); sc.addEventListener('change', upd); upd();
   }
   function scan() { var fs = document.querySelectorAll('form'); for (var i = 0; i < fs.length; i++) enhance(fs[i]); }
