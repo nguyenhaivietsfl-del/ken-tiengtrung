@@ -708,7 +708,7 @@ if (window.KT) KT.sync(2500);
 <script src="shared/teacher-preview.js"></script>
 <script>
 window.KEN_GUARD = {
-  active: function () { return !!(student && S && student.sid !== '__teacher__' && SES); },
+  active: function () { return !!(student && S && SES); },
   record: function (kind) { var d = day(); d.viol = (d.viol || 0) + 1; S.data.violTotal = (S.data.violTotal || 0) + 1; S.save(); if (window.KT) KT.ev('viol', kind, ''); return d.viol; }
 };
 </script>
