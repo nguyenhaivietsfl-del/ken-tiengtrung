@@ -668,6 +668,7 @@ function finish() {
     '<p class="muted">' + esc(SES.u ? uTitle(SES.u) : SES.title) + ' · ' + mins + ' phút</p>' +
     (SES.wrong.length ? '<div class="note" style="text-align:left"><b>Từ cần chú ý:</b><br><span class="ko">' + SES.wrong.slice(0, 15).map(esc).join('<br>') + '</span></div>' : '') +
     '<div class="row" style="margin-top:12px">' + (SES.u ? '<button class="btn ghost" id="again" style="flex:1">Học lại ngày này</button>' : '') + (nx ? '<button class="btn pri" id="nxu" style="flex:1">Ngày tiếp theo ›</button>' : '') + '</div><button class="btn big" id="home" style="margin-top:8px">Về trang chính</button></div>';
+  if (window.KEN_PASS) KEN_PASS.mount({ app: 'tiengtrung', key: SES.u ? uTitle(SES.u) : SES.title, title: SES.u ? uTitle(SES.u) : SES.title, pct: sc, st: student });
   var u0 = SES.u; SES = null;
   if ($('#again')) $('#again').onclick = function () { startUnit(u0); };
   if ($('#nxu')) $('#nxu').onclick = function () { startUnit(nx); };
@@ -713,6 +714,7 @@ window.KEN_GUARD = {
 };
 </script>
 <script src="shared/ken-guard.js"></script>
+<script src="shared/ken-pass.js?v=1"></script>
 <script>window.KEN_ACCT = { app: 'chinese', student: 'kzh_student', keys: ['kzh_'], skip: [] };</script>
 <script src="shared/ken-account.js"></script>
 </body>
